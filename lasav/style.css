@@ -19,7 +19,10 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .btn{display:inline-block;background:var(--or);color:#fff;text-decoration:none;padding:11px 20px;border-radius:3px;font-weight:600;font-size:15px;border:0;cursor:pointer}
 .btn:hover{background:var(--or2)}
 .btn.ghost{background:transparent;border:2px solid currentColor;padding:9px 18px;color:#fff}
-.hero{background:radial-gradient(circle at 85% 20%,rgba(226,83,29,.35),transparent 45%),linear-gradient(135deg,var(--gr),var(--gr2));color:#fff;padding:80px 0 50px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 20%,rgba(226,83,29,.35),transparent 45%),linear-gradient(135deg,var(--gr),var(--gr2));color:#fff;padding:80px 0 50px}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,34,38,.96) 0%,rgba(29,34,38,.85) 38%,rgba(29,34,38,.25) 70%,rgba(29,34,38,0) 100%)}
+.hero .wrap{position:relative;z-index:1}
 .kicker{display:inline-block;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#ffb08f;margin-bottom:12px}
 .hero h1{font-size:48px;line-height:1.1;margin:0 0 16px;max-width:780px;letter-spacing:-.5px}
 .hero p{font-size:19px;max-width:660px;margin:0 0 28px;color:#d7dbde}
@@ -107,5 +110,5 @@ form.contatto input,form.contatto textarea,form.contatto select{font:16px inheri
 form.contatto button{justify-self:start}
 form.contatto small{color:var(--mu)}
 [hidden]{display:none!important}
-@media(max-width:1000px){.fams{grid-template-columns:repeat(2,1fr)}.g3,.g4{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.catwrap{grid-template-columns:1fr}.side{position:static;max-height:none}.prods{grid-template-columns:1fr}.hero h1{font-size:34px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1000px){.hero::before{background:rgba(29,34,38,.78)}.fams{grid-template-columns:repeat(2,1fr)}.g3,.g4{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.catwrap{grid-template-columns:1fr}.side{position:static;max-height:none}.prods{grid-template-columns:1fr}.hero h1{font-size:34px}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.fams,.g3,.g4,.steps{grid-template-columns:1fr}.hero .btn+.btn{margin:10px 0 0}.prod{grid-template-columns:1fr}.prod .ph{display:none}.menu a{padding:7px 9px}}
